@@ -72,7 +72,7 @@ export default function HomePage() {
       <WordReveal id="contact-title" text="Etwas Gutes entsteht nicht von allein." />
       <div className="contact-invitation"><p>Eine Idee mit technischen Fragen? Ein Interface, das mehr Klarheit braucht? Lass uns herausfinden, was daraus werden kann.</p><span>OFFEN FÜR AUSTAUSCH & NEUE PROJEKTE <i /></span></div>
       <a className="lux-contact-mail" href={`mailto:${site.email}`}><span>{site.email}</span><ArrowUpRight aria-hidden="true" /></a>
-      <div className="lux-contact-bottom"><span>© 2026 Linhard Zejneli / Mit Haltung gebaut.</span><div><a href={site.github} target="_blank" rel="noreferrer">GitHub</a><a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={site.cvUrl} target="_blank" rel="noreferrer">Curriculum Vitae</a></div></div>
+      <div className="lux-contact-bottom"><span>© 2026 Linhard Zejneli / Mit Haltung gebaut.</span><div><a href={site.github} target="_blank" rel="noreferrer">GitHub</a><a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={site.cvUrl} target="_blank" rel="noreferrer">Curriculum Vitae</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div>
     </footer>
   </div>;
 }

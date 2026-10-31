@@ -231,6 +231,29 @@ img { display: block; max-width: 100%; }
 .lux-contact-bottom { display: flex; justify-content: space-between; gap: 2rem; padding-top: 4rem; color: rgba(239,235,228,.42); font-size: .68rem; }
 .lux-contact-bottom div { display: flex; gap: 1.7rem; }
 
+.legal-global-footer { display: flex; justify-content: space-between; align-items: center; gap: 2rem; border-top: 1px solid rgba(182,146,98,.18); padding: 1.3rem clamp(1.25rem,4.2vw,4.8rem); background: #050609; color: rgba(239,235,228,.42); font-size: .64rem; }
+.legal-global-footer nav { display: flex; gap: 1.7rem; }
+.legal-global-footer a,.lux-contact-bottom a { transition: color .2s; }
+.legal-global-footer a:hover,.lux-contact-bottom a:hover { color: rgba(239,235,228,.86); }
+.legal-page { min-height: 100svh; padding: 7rem clamp(1.25rem,7vw,8rem) 5rem; background: radial-gradient(circle at 75% 15%,rgba(182,146,98,.09),transparent 30%),#07090b; color: #e8e1d6; }
+.legal-page-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.2rem; border-bottom: 1px solid rgba(182,146,98,.22); color: #8e8b83; font-size: .56rem; letter-spacing: .14em; }
+.legal-page-header a { display: inline-flex; align-items: center; gap: .65rem; transition: color .2s; }
+.legal-page-header a:hover { color: #dac4a2; }
+.legal-page-header svg { width: 14px; height: 14px; }
+.legal-page-intro { display: grid; grid-template-columns: minmax(10rem,.55fr) 1.5fr; gap: 1rem 4rem; padding: clamp(4rem,9vw,8rem) 0 clamp(4rem,7vw,6rem); }
+.legal-page-intro > p:first-child { color: #b69d78; font: .52rem ui-monospace,monospace; letter-spacing: .15em; }
+.legal-page-intro h1 { margin: 0; font: 400 clamp(4rem,9vw,9rem)/.85 var(--serif); letter-spacing: -.05em; }
+.legal-page-intro > p:last-child { grid-column: 2; max-width: 36rem; margin: 1.5rem 0 0; color: #9c9d97; font-size: .9rem; line-height: 1.8; }
+.legal-page-grid { border-top: 1px solid rgba(182,146,98,.22); }
+.legal-page-grid section { display: grid; grid-template-columns: minmax(10rem,.55fr) minmax(14rem,.7fr) 1fr; gap: 2rem 4rem; border-bottom: 1px solid rgba(182,146,98,.15); padding: 2.5rem 0; }
+.legal-page-grid section > span { color: #8d7e66; font: .46rem ui-monospace,monospace; letter-spacing: .13em; }
+.legal-page-grid h2 { margin: 0; font: 400 clamp(1.4rem,2vw,2.1rem)/1.15 var(--serif); color: #ded5c6; }
+.legal-page-grid p { max-width: 48rem; margin: 0 0 1rem; color: #959a95; font-size: .78rem; line-height: 1.85; }
+.legal-page-grid strong { color: #cfc4b1; font-weight: 500; }
+.legal-page-grid a { display: inline-flex; align-items: center; gap: .55rem; color: #cab38e; font-size: .72rem; }
+.legal-page-grid a svg { width: 14px; height: 14px; }
+.legal-page-date { margin: 3rem 0 0; color: #6d736d; font: .46rem ui-monospace,monospace; letter-spacing: .12em; }
+
 .glass-panel { border: 1px solid hsl(var(--border)); background: rgba(255,255,255,.78); box-shadow: 0 1.5rem 4rem rgba(14,24,28,.08); }
 .technical-label { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .signal-button { border: 1px solid hsl(var(--primary)/.4); }
@@ -468,6 +491,13 @@ main:has(.inner-page) { min-height: calc(100svh - 5.4rem); background: radial-gr
   .lux-contact h2 { font-size: clamp(3.8rem,16vw,5.4rem); }
   .lux-contact-bottom { flex-direction: column; }
   .lux-contact-bottom div { flex-wrap: wrap; }
+  .legal-global-footer { align-items: flex-start; flex-direction: column; gap: .8rem; }
+  .legal-page { padding: 6rem 1rem 3rem; }
+  .legal-page-intro { display: block; padding: 4rem 0 3rem; }
+  .legal-page-intro h1 { margin-top: 1.2rem; font-size: 19vw; }
+  .legal-page-intro > p:last-child { margin-top: 1.5rem; }
+  .legal-page-grid section { display: block; padding: 2rem 0; }
+  .legal-page-grid h2 { margin: .8rem 0 1rem; }
   .lux-hero-status::before { display: none; }
   .lux-selected::before { width: 120vw; top: 10%; right: -55vw; }
   .lux-case-target,.lux-cases > .lux-case:nth-child(even) .lux-case-target { top: 38%; right: -10%; width: 80vw; margin-top: -40vw; opacity: .52; }
