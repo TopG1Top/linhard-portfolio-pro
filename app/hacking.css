@@ -1,0 +1,27 @@
+.hacking-experience{height:330svh;background:#070809;color:#e9e5dd;position:relative}
+.hacking-sticky{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:1.7rem 4.2vw 1.5rem;isolation:isolate;background:radial-gradient(ellipse at 27% 51%,#23211d 0,#0b0c0d 37%,#070809 76%)}
+.hacking-grain{position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#cbbca108 3px 4px)}
+.hacking-top,.hacking-bottom{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid #b8ab9833;padding-bottom:1rem;color:#a49d91;font:500 .62rem/1.5 ui-monospace,monospace;letter-spacing:.13em}
+.hacking-top span:first-child{color:#d3bd9d}
+.hacking-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,8rem);align-items:center;min-height:0}
+.hacking-art{position:relative;width:min(100%,62svh);aspect-ratio:1.08;justify-self:center;display:grid;place-items:center}
+.hacking-field{position:absolute;inset:8%;border:1px solid #c1b19822;border-radius:50%;box-shadow:0 0 0 4rem #c1b19805,0 0 0 9rem #c1b19802;background:radial-gradient(circle,#c1a9770b,transparent 70%)}
+.hacking-fedora{position:relative;width:100%;height:100%;filter:drop-shadow(0 2.5rem 2rem #0009)}
+.hacking-art-caption{position:absolute;bottom:1%;left:0;right:0;display:flex;justify-content:space-between;gap:1rem;color:#837d73;font:.51rem ui-monospace,monospace;letter-spacing:.11em}
+.hacking-copy{position:relative;z-index:1;max-width:39rem}
+.hacking-kicker{margin:0 0 1.5rem;color:#bea989;font:.61rem ui-monospace,monospace;letter-spacing:.16em}
+.hacking-copy h2{font:400 clamp(4.5rem,7vw,8rem)/.9 var(--serif);letter-spacing:-.055em;margin:0 0 2.6rem}.hacking-copy h2 span{display:block;color:#a99c89}
+.hacking-chapter{min-height:12rem;border-top:1px solid #c0b1983d;padding-top:1.2rem;animation:hacking-chapter-in .55s cubic-bezier(.22,1,.36,1) both}
+.hacking-chapter>span{color:#b5a184;font:.62rem ui-monospace,monospace;letter-spacing:.09em}
+.hacking-chapter h3{font:400 clamp(1.4rem,2.2vw,2.25rem)/1.2 var(--serif);margin:1.1rem 0 .7rem;color:#e8e2d7}
+.hacking-chapter p{max-width:33rem;margin:0;color:#a9aaa5;font-size:clamp(.95rem,1.1vw,1.1rem);line-height:1.65}
+.hacking-contact{display:inline-flex;justify-content:space-between;gap:3rem;border-bottom:1px solid #bdad9570;padding:.7rem 0;color:#d7c4a6;font-size:.86rem}.hacking-contact span{font-size:1.1rem}
+.hacking-bottom{border-top:1px solid #b8ab9833;border-bottom:0;padding:1rem 0 0;color:#8f8a80}
+.hacking-bottom>div{width:min(26vw,18rem);height:1px;background:#bbb09d33}.hacking-bottom>div i{display:block;width:100%;height:100%;background:#cbb89a;transform-origin:left}
+@keyframes hacking-chapter-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.hacking-sticky{padding:1.1rem 1rem}.hacking-top,.hacking-bottom{font-size:.47rem}.hacking-layout{grid-template-columns:1fr;grid-template-rows:35svh minmax(0,1fr);gap:.6rem}.hacking-art{width:min(79vw,37svh)}.hacking-art-caption{font-size:.36rem}.hacking-copy h2{font-size:clamp(3.6rem,13vw,5.4rem);margin:0 0 1.1rem}.hacking-kicker{font-size:.47rem;margin-bottom:.7rem}.hacking-chapter{min-height:9.5rem;padding-top:.8rem}.hacking-chapter h3{font-size:1.45rem;margin:.55rem 0}.hacking-chapter p{font-size:.86rem;line-height:1.5}.hacking-contact{font-size:.76rem;padding:.4rem 0}.hacking-bottom>div{display:none}}
+@media(max-width:700px) and (max-height:700px){.hacking-layout{grid-template-rows:27svh minmax(0,1fr)}.hacking-art{width:min(58vw,29svh)}.hacking-copy h2{font-size:3.3rem}.hacking-chapter{min-height:8.4rem}.hacking-chapter p{font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){.hacking-experience{height:auto}.hacking-sticky{position:relative;min-height:100svh;height:auto}.hacking-chapter{animation:none}}
+.work-prelude-strip{grid-template-columns:repeat(12,minmax(0,1fr))}
+@media(min-width:701px) and (max-width:1000px){.work-prelude-strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:700px){.work-prelude-strip{display:flex}}

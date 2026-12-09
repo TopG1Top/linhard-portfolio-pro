@@ -1,0 +1,17 @@
+/* Keep the visual instruments active without letting them dominate the content. */
+.lux-hero-pulse i{animation-name:hero-ping-refined;animation-duration:6s}
+@keyframes hero-ping-refined{0%{transform:scale(.8);opacity:0}14%{opacity:.32}100%{transform:scale(3.2);opacity:0}}
+
+.sequence-pulse-bars i{animation-name:system-beat-refined;animation-duration:3.6s}
+.sequence-pulse-bars i:nth-child(4n){animation-duration:3.2s}
+.sequence-pulse-bars i:nth-child(3n){animation-duration:4.1s}
+@keyframes system-beat-refined{0%,100%{height:18%;opacity:.42}45%{height:55%;opacity:.8}}
+
+.sequence-pulse-field span{animation-name:system-field-refined;animation-duration:7s}
+@keyframes system-field-refined{0%{transform:scale(.7);opacity:.4}100%{transform:scale(1.12);opacity:0}}
+
+.private-print i{animation-duration:5s;opacity:.7}
+.nexus-memory i{animation-name:nexus-memory-refined;animation-duration:4s}
+@keyframes nexus-memory-refined{0%,70%,100%{opacity:.18}30%{opacity:.58}}
+
+@media(prefers-reduced-motion:reduce){.lux-hero-pulse i,.sequence-pulse-bars i,.sequence-pulse-field span,.private-print i,.nexus-memory i{animation:none!important}}

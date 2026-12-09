@@ -2,7 +2,7 @@
 
 import { motion, useScroll } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { featuredProjects as featured, projects, showcaseEntries } from "@/lib/projects";
 import { site } from "@/lib/site";
 import { CyberVault } from "@/components/cyber-vault";
@@ -14,6 +14,7 @@ import { ProjectExperience } from "@/components/project-experience";
 import { LogoMark } from "@/components/logo-mark";
 import { PrivateDossier } from "@/components/private-projects";
 import { BuildSequence } from "@/components/build-sequence";
+import { HackingExperience } from "@/components/hacking-experience";
 
 const privateProjects = projects.filter(project => project.placeholder);
 const number = (value: number) => String(value).padStart(2, "0");
@@ -42,13 +43,14 @@ export default function HomePage() {
       </div>
       <div className="work-prelude-strip" aria-label="Projekte direkt auswählen">
         {showcaseEntries.map((entry, i) => <a href={`#${entry.anchor}`} key={entry.title} className={entry.title === "SIGNAL" ? "work-link-signal" : undefined}><span>{number(i + 1)}{entry.title === "SIGNAL" && <small>NEU</small>}</span>{entry.label}</a>)}
+        <a href="#hacking"><span>EXTRA / SECURITY</span>Hacking</a>
       </div>
     </section>
     <div className="lux-cases">{showcaseEntries.map((entry, index) => entry.kind === "project"
       ? <ProjectExperience key={entry.title} project={entry.project!} index={entry.index} position={index + 1} total={showcaseEntries.length} />
       : entry.kind === "private"
         ? <PrivateDossier key={entry.title} index={entry.index} position={index + 1} />
-        : <CyberVault key={entry.title} position={index + 1} />)}</div>
+        : <Fragment key={entry.title}><CyberVault position={index + 1} /><HackingExperience /></Fragment>)}</div>
     <section className="lux-index experience-index" aria-labelledby="index-title">
       <div className="lux-index-heading"><p className="lux-label"><span />Projektindex / Direktzugriff</p><WordReveal id="index-title" text="Von der Idee in die Anwendung." /></div>
       <div className="experience-index-layout">

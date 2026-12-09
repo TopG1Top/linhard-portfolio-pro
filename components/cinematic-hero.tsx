@@ -13,7 +13,7 @@ const scenes = [
 ];
 
 function MonolithSlice({ index, progress }: { index: number; progress: MotionValue<number> }) {
-  const offset = useTransform(progress, [0, .22, .62, 1], [index % 2 ? 40 : -40, 0, index % 2 ? -16 : 16, 0]);
+  const offset = useTransform(progress, [0, .22, .62, 1], [index % 2 ? 12 : -12, 0, index % 2 ? -4 : 4, 0]);
   const top = index * 20;
   return <motion.div className="hero-monolith-slice" style={{ clipPath: `inset(${top}% 0 ${80 - top}% 0)`, x: offset }}><img src="/linhard-monolith-hero.png" alt="" /></motion.div>;
 }
@@ -24,8 +24,8 @@ export function CinematicHero() {
   const reduced = useReducedMotion();
   const { scrollYProgress: progress } = useScroll({ target, offset: ["start start", "end end"] });
   useMotionValueEvent(progress, "change", value => setActive(Math.min(2, Math.floor(value * 3))));
-  const imageScale = useTransform(progress, [0, 1], [1, 1.17]);
-  const reveal = useTransform(progress, [0, .16, .8, 1], ["inset(6% 8% 6% 8%)", "inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)", "inset(3% 3% 3% 3%)"]);
+  const imageScale = useTransform(progress, [0, 1], [1, 1.06]);
+  const reveal = useTransform(progress, [0, .16, .8, 1], ["inset(2% 3% 2% 3%)", "inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)"]);
   const beam = useTransform(progress, [0, 1], ["0%", "100%"]);
   const line = useTransform(progress, [.2, .8], [0, 1]);
   const scene = scenes[active];

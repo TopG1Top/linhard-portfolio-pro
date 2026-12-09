@@ -23,9 +23,8 @@ export function ProjectExperience({ project, index, position, total }: { project
   const { scrollYProgress: progress } = useScroll({ target: section, offset: ["start start", "end end"] });
   const visualProgress = useSpring(progress, { stiffness: 120, damping: 30, mass: .35, restDelta: .0005 });
   useMotionValueEvent(progress, "change", value => setAct(Math.min(2, Math.floor(value * 3))));
-  const imageScale = useTransform(progress, [0, .33, .66, 1], [1.12, 1.04, 1.08, 1]);
-  const imageX = useTransform(progress, [0, 1], [index % 2 ? "-5%" : "5%", "0%"]);
-  const aperture = useTransform(progress, [0, .16, .8, 1], ["inset(10% 8% 10% 8%)", "inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)", "inset(4% 2% 4% 2%)"]);
+  const imageScale = useTransform(visualProgress, [0, 1], [1.045, 1]);
+  const imageX = useTransform(visualProgress, [0, 1], [index % 2 ? "-1.5%" : "1.5%", "0%"]);
   const scene = projectScenes[index][act];
   const href = project.demo || project.github;
   function seek(next: number) {
@@ -36,7 +35,7 @@ export function ProjectExperience({ project, index, position, total }: { project
   }
   return <section ref={section} id={`project-${index + 1}`} className={`project-story story-${index} story-act-${act} ${inView ? "story-in-view" : ""}`} aria-labelledby={`story-title-${index}`}>
     <div className="story-sticky">
-      <motion.div className="story-backdrop" style={reduced ? {} : { scale: imageScale, x: imageX, clipPath: aperture }}><img src={project.image.src} alt="" loading="lazy" decoding="async" /></motion.div>
+      <motion.div className="story-backdrop" style={reduced ? {} : { scale: imageScale, x: imageX }}><img src={project.image.src} alt="" loading="lazy" decoding="async" /></motion.div>
       <div className="story-vignette" /><div className="story-hairline" aria-hidden="true" />
       <header className="story-header"><a href="#selected" className="story-project-name"><span>{String(position).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>{project.title}{project.title === "SIGNAL" && <small className="signal-new-label">NEU</small>}</a><span>{project.category} · {project.year}</span></header>
       <div className="story-body">
@@ -44,9 +43,9 @@ export function ProjectExperience({ project, index, position, total }: { project
           <div className="story-act-label"><span>0{act + 1}</span><i /><span>{actNames[act]}</span></div>
           <div className="story-text-stage" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.article key={act} data-act={act} initial={reduced ? false : { opacity: 0, clipPath: index % 2 ? "inset(0 0 100% 0)" : "inset(0 100% 0 0)", x: index % 2 ? 0 : 18, y: index % 2 ? 16 : 0 }} animate={{ opacity: 1, clipPath: "inset(0 0% 0% 0)", x: 0, y: 0 }} exit={{ opacity: 0, transition: { duration: .16 } }} transition={{ duration: reduced ? 0 : .75, ease: [.19, 1, .22, 1] }}>
+              <motion.article key={act} data-act={act} initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: .18 } }} transition={{ duration: reduced ? 0 : .6, ease: [.22, 1, .36, 1] }}>
                 <h2 id={`story-title-${index}`}>{heading(scene.title)}</h2><p className="story-description">{scene.body}</p>
-                <div className="story-notes">{scene.notes.map((note, i) => { const [key, value] = note.split(" / "); return <motion.div key={note} initial={reduced ? false : { opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: reduced ? 0 : .1 + i * .09 }}><span>{key}</span><strong>{value}</strong></motion.div>; })}</div>
+                <div className="story-notes">{scene.notes.map(note => { const [key, value] = note.split(" / "); return <div key={note}><span>{key}</span><strong>{value}</strong></div>; })}</div>
               </motion.article>
             </AnimatePresence>
           </div>

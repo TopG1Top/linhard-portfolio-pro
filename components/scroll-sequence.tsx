@@ -12,9 +12,9 @@ export function ScrollSequence({ id, eyebrow, chapters, image, endnote, visual =
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target, offset: ["start start", "end end"] });
-  const orbit = useTransform(scrollYProgress, [0, 1], [0, 310]);
-  const innerOrbit = useTransform(scrollYProgress, [0, 1], [0, -420]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1.07, 1.22]);
+  const orbit = useTransform(scrollYProgress, [0, 1], [0, 52]);
+  const innerOrbit = useTransform(scrollYProgress, [0, 1], [0, -68]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.08]);
   const line = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
@@ -37,7 +37,7 @@ export function ScrollSequence({ id, eyebrow, chapters, image, endnote, visual =
           </div>
           <div className="sequence-copy" aria-live="polite">
             <AnimatePresence mode="wait">
-              <motion.div key={active} initial={{ opacity: 0, y: 38, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -30, filter: "blur(8px)" }} transition={{ duration: .55, ease: [.22, 1, .36, 1] }}>
+              <motion.div key={active} initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: .14 } }} transition={{ duration: reduced ? 0 : .65, ease: [.22, 1, .36, 1] }}>
                 <p className="lux-label"><span />{eyebrow} / 0{active + 1}</p>
                 <h2>{heading(chapters[active].title)}</h2>
                 <p>{chapters[active].body}</p>
