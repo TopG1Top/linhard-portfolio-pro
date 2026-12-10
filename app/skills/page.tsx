@@ -1,5 +1,4 @@
 import { PageIntro } from "@/components/page-intro";
-import { Section } from "@/components/section";
 import { Braces, Boxes, Container, Database, Wrench } from "lucide-react";
 
 const SKILLS = [
@@ -12,16 +11,16 @@ const SKILLS = [
 
 export default function SkillsPage() {
   return (
-    <Section className="py-12 md:py-16">
+    <div className="subpage">
       <PageIntro
         index="04"
-        eyebrow="Capabilities"
+        eyebrow="Werkzeuge"
         title="Ein Stack, der Ideen in Produkte übersetzt."
         description="Nicht möglichst viele Logos, sondern Werkzeuge, die zusammen funktionieren, vom ersten Interface bis zu Daten, Testing und Deployment."
       />
 
       <div className="overflow-hidden rounded-lg border bg-card/55">
-        {SKILLS.map((group, index) => {
+        {SKILLS.map((group) => {
           const Icon = group.icon;
           return (
             <article key={group.category} className="group grid gap-6 border-t p-5 first:border-t-0 md:grid-cols-[15rem_1fr] md:p-7">
@@ -30,7 +29,7 @@ export default function SkillsPage() {
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">0{index + 1} · {group.label}</span>
+                  <span className="text-sm text-muted-foreground">{group.label}</span>
                   <h2 className="mt-1 font-bold">{group.category}</h2>
                 </div>
               </div>
@@ -47,9 +46,9 @@ export default function SkillsPage() {
       </div>
 
       <div className="mt-6 flex flex-col justify-between gap-4 rounded-lg border border-dashed p-5 text-sm text-muted-foreground sm:flex-row sm:items-center">
-        <span className="technical-label">Current learning protocol</span>
-        <span>Security-minded PWAs · Web Crypto · bessere Produktarchitektur · hochwertige Microinteractions</span>
+        <span className="text-foreground">Aktuell im Fokus</span>
+        <span>Security-orientierte PWAs, Web Crypto, saubere Produktarchitektur und präzise Microinteractions</span>
       </div>
-    </Section>
+    </div>
   );
 }

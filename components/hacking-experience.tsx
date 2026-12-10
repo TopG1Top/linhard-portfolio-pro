@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 import { site } from "@/lib/site";
 
@@ -15,7 +15,7 @@ export function HackingExperience() {
   const [chapter, setChapter] = useState(0);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 60, damping: 26, mass: .7 });
+  const progress = scrollYProgress;
   const line = useTransform(progress, [0, .52, .8], [0, 1, 1]);
   const hatY = useTransform(progress, [0, .24, .75, 1], [24, 0, 0, -14]);
   const hatScale = useTransform(progress, [0, .35, 1], [.94, 1, 1.04]);
@@ -28,7 +28,7 @@ export function HackingExperience() {
   return <section id="hacking" ref={ref} className="hacking-experience" aria-labelledby="hacking-title">
     <div className="hacking-sticky">
       <div className="hacking-grain" aria-hidden="true" />
-      <header className="hacking-top"><span>HACKING / ETHICAL PRACTICE</span><span>LINHARD ZEJNELI · SCHWEIZ</span></header>
+      <header className="hacking-top"><span>Hacking</span><span>Nur eigene oder freigegebene Systeme</span></header>
       <div className="hacking-layout">
         <div className="hacking-art" aria-hidden="true">
           <motion.div className="hacking-field" style={reduced ? {} : { opacity: fieldOpacity }} />
@@ -46,20 +46,20 @@ export function HackingExperience() {
             <path d="M76 406C170 448 453 453 547 407" stroke="#c7b89e" strokeOpacity=".25" strokeWidth="2"/>
             <motion.path d="M80 416H544" stroke="url(#fedoraLight)" strokeWidth="2" style={reduced ? {} : { pathLength: line }} />
           </motion.svg>
-          <div className="hacking-art-caption"><span>FIG. 01 / THE OBSERVER</span><span>NEUGIER MIT VERANTWORTUNG</span></div>
+          <div className="hacking-art-caption"><span>Der Beobachter</span><span>Neugier mit Verantwortung</span></div>
         </div>
         <div className="hacking-copy">
-          <p className="hacking-kicker">DER BLICK HINTER DIE OBERFLÄCHE</p>
+          <p className="hacking-kicker">Ethisch, dokumentiert, verantwortet</p>
           <h2 id="hacking-title">Hacking<span>mit Haltung</span></h2>
           <div className="hacking-chapter" aria-live="polite" key={chapter}>
-            <span>0{chapter + 1} / 03 &nbsp; {chapters[chapter].label}</span>
+            <span>{chapters[chapter].label}</span>
             <h3>{chapters[chapter].title}</h3>
             <p>{chapters[chapter].copy}</p>
           </div>
           <a className="hacking-contact" href={`mailto:${site.email}?subject=Anfrage%20zu%20Hacking%20und%20Security`}>Über Security sprechen <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <footer className="hacking-bottom"><span>OBSERVE / UNDERSTAND / PROTECT</span><div aria-hidden="true"><motion.i style={{ scaleX: scrollYProgress }} /></div><span>AUTHORISED WORK ONLY</span></footer>
+      <footer className="hacking-bottom"><span>Beobachten, verstehen, schützen</span><div aria-hidden="true"><motion.i style={{ scaleX: scrollYProgress }} /></div><span>{chapter + 1} von 3</span></footer>
     </div>
   </section>;
 }

@@ -118,7 +118,7 @@ export function CyberVault({ position }: { position?: number }) {
       <section ref={ref} id="cybersecurity" className="cyber-vault" aria-labelledby="cyber-title">
         <div className="cyber-vault-sticky">
           <motion.div className="cyber-grid" style={prefersReducedMotion ? undefined : { y: gridY }} aria-hidden="true" />
-          <div className="cyber-vault-top"><span>{position ? `${String(position).padStart(2, "0")} / ` : ""}CYBERSECURITY / RESTRICTED AREA</span><span>SECURITY BY DESIGN</span></div>
+          <div className="cyber-vault-top"><span>Cybersecurity</span><span>Security by Design</span></div>
           <div className="cyber-vault-layout">
             <div className="cyber-phase-list" aria-label="Sicherheitsprinzipien">
               {phases.map((item, index) => <div className={phase === index ? "is-active" : ""} key={item.index}><span>{item.index}</span><strong>{item.label}</strong><i /></div>)}
@@ -130,12 +130,12 @@ export function CyberVault({ position }: { position?: number }) {
                 <div className="cyber-lock-shackle" />
                 <div className="cyber-lock-body"><LockKeyhole strokeWidth={1.05} /></div>
               </div>
-              <div className="cyber-mechanism-caption"><span>AUTHORIZATION REQUIRED</span><span>0{phase + 1} / 04</span></div>
+              <div className="cyber-mechanism-caption"><span>Freigabe erforderlich</span><span>{phase + 1} von 4</span></div>
             </div>
             <div className="cyber-phase-copy">
               <AnimatePresence mode="wait">
-                <motion.div key={phase} initial={{ opacity: 0, y: 26, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -18, filter: "blur(6px)" }} transition={{ duration: prefersReducedMotion ? 0 : .5, ease: [0.22, 1, 0.36, 1] }}>
-                  <p className="lux-label"><span />{phases[phase].label}</p>
+                <motion.div key={phase} initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18 }} transition={{ duration: prefersReducedMotion ? 0 : .5, ease: [0.22, 1, 0.36, 1] }}>
+                  <p className="lux-label">{phases[phase].label}</p>
                   <h2 id="cyber-title">{heading(phases[phase].title)}</h2>
                   <p>{phases[phase].text}</p>
                 </motion.div>
@@ -146,7 +146,7 @@ export function CyberVault({ position }: { position?: number }) {
               </div>
             </div>
           </div>
-          <div className="cyber-vault-bottom"><span>VERSCHLÜSSELTES DOSSIER · FREIGABE NACH PERSÖNLICHER ANFRAGE</span><div><motion.i style={{ scaleX: barScale }} /></div><span>SCROLL TO EXPLORE</span></div>
+          <div className="cyber-vault-bottom"><span>Verschlüsseltes Dossier, Freigabe nach persönlicher Anfrage</span><div><motion.i style={{ scaleX: barScale }} /></div><span>{phase + 1} von 4</span></div>
         </div>
       </section>
 

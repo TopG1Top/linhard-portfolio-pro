@@ -1,4 +1,7 @@
 import type { Metadata } from "next"
+import "@fontsource-variable/newsreader/opsz.css"
+import "@fontsource-variable/newsreader/opsz-italic.css"
+import "@fontsource-variable/instrument-sans"
 import "./globals.css"
 import "./experience.css"
 import "./identity.css"
@@ -7,10 +10,18 @@ import "./entry.css"
 import "./hacking.css"
 import "./motion-refinement.css"
 import "./editorial.css"
+import "./hall.css"
+import "./geheim.css"
+import "./barcola.css"
+import "@fontsource-variable/jetbrains-mono"
 import { site } from "@/lib/site"
 import { Navbar } from "@/components/navbar"
 import { LangProvider } from "@/components/lang-provider"
-import { EntryVerification } from "@/components/entry-verification"
+import { IntroCurtain } from "@/components/intro-curtain"
+import { SmoothScroll } from "@/components/smooth-scroll"
+import { Cursor } from "@/components/cursor"
+import { PageTransition } from "@/components/page-transition"
+import { SecretKeys } from "@/components/secret-keys"
 import { LegalFooter } from "@/components/legal-footer"
 
 export const metadata: Metadata = {
@@ -34,10 +45,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="de-CH" suppressHydrationWarning>
       <body>
         <LangProvider>
-          <EntryVerification />
-          <Navbar />
-          <main>{children}</main>
-          <LegalFooter />
+          <SmoothScroll>
+            <IntroCurtain />
+            <Navbar />
+            <main>{children}</main>
+            <LegalFooter />
+            <PageTransition />
+            <Cursor />
+            <SecretKeys />
+          </SmoothScroll>
         </LangProvider>
       </body>
     </html>

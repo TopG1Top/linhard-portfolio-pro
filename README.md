@@ -1,5 +1,18 @@
 # Linhard Zejneli – Portfolio (Pro)
 
+## Version "Die Halle" (Dezember 2026)
+Die Startseite erzählt das Portfolio als Gang durch eine Halle voller Objekte:
+Kamerafahrt in den Monolithen, Wort-für-Wort-Statement, zwei ausführliche Exponate
+(Calc Private Vault, SIGNAL) mit gepinnten Szenen, Übergang in den Sicherheitsteil,
+horizontale "lange Wand" mit allen weiteren Projekten (anklickbar, mit Szenen-Viewer)
+und ein Finale mit Kontakt.
+
+- Smooth Scrolling: `lenis` (components/smooth-scroll.tsx), respektiert "Bewegung reduzieren"
+- Schriften lokal gehostet: Newsreader + Instrument Sans (@fontsource-variable)
+- Design-Layer: `app/hall.css`, Komponenten: `components/hall/*`
+- Intro einmal pro Sitzung: `components/intro-curtain.tsx`
+
+
 - Next.js 14 (App Router, TS), Tailwind, framer-motion
 - Dark/Light Mode (hydration-sicher)
 - DE/EN Umschaltung (leichte i18n)

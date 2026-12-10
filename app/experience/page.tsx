@@ -1,5 +1,4 @@
 import { PageIntro } from "@/components/page-intro";
-import { Section } from "@/components/section";
 import { Timeline } from "@/components/timeline";
 
 const EXPERIENCE = [
@@ -36,27 +35,24 @@ const EXPERIENCE = [
 
 export default function ExperiencePage() {
   return (
-    <Section className="py-12 md:py-16">
+    <div className="subpage">
       <PageIntro
         index="03"
-        eyebrow="Experience"
+        eyebrow="Erfahrung"
         title="Lernen, anwenden, ausliefern."
         description="Meine Erfahrung wächst nicht nur über Zeit, sondern über echte Builds: Anforderungen verstehen, Entscheidungen treffen und funktionierende Ergebnisse liefern."
       />
-      <div className="mb-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-4">
+      <dl className="facts">
         {[
-          ["2021", "erste eigene Builds"],
-          ["2023", "Start EFZ + BM"],
-          ["7", "realisierte Projekte"],
-          ["∞", "Lernkurve"],
+          ["2021", "Erste eigene Builds"],
+          ["2023", "Start EFZ und BM"],
+          ["8", "Umgesetzte Projekte"],
+          ["∞", "Die Lernkurve"],
         ].map(([value, label]) => (
-          <div key={label} className="bg-card/90 p-5 md:p-6">
-            <div className="text-2xl font-black md:text-3xl">{value}</div>
-            <div className="mt-2 text-xs uppercase tracking-[0.12em] text-muted-foreground">{label}</div>
-          </div>
+          <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
         ))}
-      </div>
+      </dl>
       <Timeline items={EXPERIENCE} />
-    </Section>
+    </div>
   );
 }
